@@ -13,3 +13,94 @@ h1 {
     margin: 8px 0 16px;
     font-size: 1.8rem;
 }
+
+.pagina {
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+
+
+.painel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+#btn-reiniciar {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: #334155;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+#btn-reiniciar:hover {
+    filter: brightness(1.1);
+}
+
+#mensagem {
+    min-height: 1.5em;
+    margin-top: 12px;
+    color: #a7f3d0;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(7, 56px);
+    grid-auto-rows: 56px;
+    gap: 8px;
+    justify-content: center;
+    padding: 8px;
+    background: #111827;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+
+.celula {
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    border: 1px solid #1f2937;
+    user-select: none;
+}
+
+.celula--invalida {
+    background: transparent;
+    border: none;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.celula--vazia {
+    background: #1f2937;
+}
+
+.celula--peca {
+    background: #1f2937;
+    position: relative;
+}
+
+.celula--peca::after {
+    content: "";
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fcd34d, #f59e0b 60%, #b45309 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .5) inset, 0 0 0 1px rgba(0, 0, 0, .25);
+}
+
+.celula--selecionada {
+    outline: 3px solid #22d3ee;
+    outline-offset: -3px;
+}
+
+@media (max-width: 520px) {
+    .grade {
+        grid-template-columns: repeat(7, 42px);
+        grid-auto-rows: 42px;
+    }
+}
