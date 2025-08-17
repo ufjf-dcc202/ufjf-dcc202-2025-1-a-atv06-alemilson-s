@@ -32,3 +32,24 @@ export function moverPeca(tabuleiro, deL, deC, paraL, paraC) {
   novo[paraL][paraC] = CELULA.PECA;
   return novo;
 }
+
+export function obterMovimentosValidos(tabuleiro) {
+  const moves = [];
+  for (let l = 0; l < 7; l++) {
+    for (let c = 0; c < 7; c++) {
+      if (tabuleiro[l][c] !== CELULA.PECA) continue;
+      for (const [dl, dc] of DIRECOES) {
+        const paraL = l + 2*dl;
+        const paraC = c + 2*dc;
+        if (ehMovimentoValido(tabuleiro, l, c, paraL, paraC)) {
+          moves.push({ de: [l, c], para: [paraL, paraC] });
+        }
+      }
+    }
+  }
+  return moves;
+}
+
+export function acabouJogo(tabuleiro) {
+  return obterMovimentosValidos(tabuleiro).length === 0;
+}
