@@ -1,0 +1,15 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+h1 {
+    margin: 8px 0 16px;
+    font-size: 1.8rem;
+}
